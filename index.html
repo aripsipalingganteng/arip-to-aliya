@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dear arip to aliya</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Custom Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Styling untuk Modal/Popup */
+        .modal-content {
+            background-color: #1e1e1e;
+            border-radius: 1rem;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .modal-header, .modal-footer {
+            border-bottom: 1px solid #333;
+            border-top: 1px solid #333;
+        }
+        .modal-title {
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .btn-primary {
+            background-color: #6a11cb;
+            border-color: #6a11cb;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #2575fc;
+            border-color: #2575fc;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: #333;
+            border-color: #444;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #444;
+            border-color: #555;
+        }
+
+        /* Animasi goyang untuk modal */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* Styling untuk Navbar */
+        .navbar {
+            background-color: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+        }
+
+        /* Styling untuk Carousel/Slideshow */
+        .carousel-item img {
+            height: 60vh;
+            object-fit: cover;
+            border-radius: 1rem;
+        }
+        .carousel-caption {
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            border-radius: 0 0 1rem 1rem;
+        }
+
+        /* Styling untuk Galeri */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 1rem;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        .gallery-item img {
+            transition: transform 0.4s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+            padding: 1.5rem 1rem 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Styling untuk Team Card */
+        .team-card {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: #e0e0e0;
+            overflow: hidden;
+        }
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .team-card img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .team-card .card-body {
+            padding: 1.5rem;
+        }
+        
+        /* Styling untuk Social Card */
+        .social-card-link {
+            text-decoration: none;
+        }
+        .social-card {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: #e0e0e0;
+        }
+        .social-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .social-card .card-body {
+            text-align: center;
+        }
+        .social-card-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        /* Styling untuk Footer */
+        footer {
+            border-top: 1px solid #222;
+        }
+        
+        /* Social media links styling */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #333;
+            color: white;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .social-links a:hover {
+            background-color: #6a11cb;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Modal Konfirmasi -->
+    <div class="modal fade" id="entryModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="entryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="entryModalLabel"> Hii,Selamat Datang aliyaa!</h5>
+                </div>
+                <div class="modal-body">
+                    <p>Apakah kamu siap untuk melihat semua kenangan kita??</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="noButton">Tidak</button>
+                    <button type="button" class="btn btn-primary" id="yesButton">Tentu saja aku siap!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Konten Utama Website (tersembunyi awal) -->
+    <div id="mainContent" style="display: none;">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">
+                    <i data-feather="love" class="me-2"></i>
+                    Dari Arif Untuk Aliya
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Beranda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#gallery">Galeri</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">our media</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Header dengan Slideshow -->
+        <header class="container my-4">
+            <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="img/dekat 2.JPG" class="d-block w-100" alt="Gambar pemandangan alam">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>miss this era</h5>
+                            <p>era dimana aku berjuang mati-matian supaya kamu mau jadi pacar aku hehe.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/as 1.HEIC" class="d-block w-100" alt="Gambar arsitektur modern">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>miss this era</h5>
+                            <p>era di mana kita masih saling sayang aliya,era di mana aku belum sakitin hati kamu.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/as 2.HEIC" class="d-block w-100" alt="Gambar seni abstrak">
+                        <div class="carousel-caption d-none d-md-block ">
+                            <h5>miss this era</h5>
+                            <p>era di mana aku merasa dunia ini sempurna aliya,aku merasa kalo kamu ada semua masalah berjalan dengan lancar aliya,but aku malahan jadi masalah buat kamu🙁</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Galeri -->
+        <main class="container my-5" id="gallery">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">the best moment ever</h2>
+                <p class="">12 moment yang aku tampilin,maaf kalo kuranng bagus,karena aku masih belajar.</p>
+            </div>
+            <div class="row g-4">
+                <!-- Looping untuk 9 gambar -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/IMG_4409.jpg" alt="Gambar galeri 1">
+                        <div class="gallery-overlay"><h5>berat aliya,aku kangen bgt sama kamu,padahal baru juga 2 hari😔</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 1.jpg" alt="Gambar galeri 2">
+                        <div class="gallery-overlay"><h5>kamu bilang disini kalau hari kedua terasa berat,tapi sekarang kamu minta aku menjauh dari kamu.</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 2.jpg" alt="Gambar galeri 3">
+                        <div class="gallery-overlay"><h5>aliyaa,dulu kamu gamau kalo aku ninggalin kamu,sekrang malah kamu yang minta untuk ninggalin kamu,bahkan kamu bilang kalo kamu udah suka sama orng lain kamu harap aku engga suka lagi sama kamu.</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 3.jpg" alt="Gambar galeri 4">
+                        <div class="gallery-overlay"><h5>i miss u too aliyaa,walaupun kamu bilang kalo kamu udah benci sama aku,tapi aku engga peduli,aku sayang banget sama kamu aliyaa,belum ada yang bisa gantiin kamu aliya,i love u so much aliyaa,aku gabisa sama cwe lain gaada cwe yang bisa buat aku nyaman aliya</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 4.jpg" alt="Gambar galeri 5">
+                        <div class="gallery-overlay"><h5>aku harap kamu bisa sayang lagi sama aku aliya,aku kangen banget sama kamu,aku kangen sama masa-masa dimana kita bahagia aliyaa,motoran berdua,keliling sigli,HAHAHAHAHAH,kalo aku pulang ke sigli nanti kita jalan-jalan lagi yaaa❤️</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 5.jpg" alt="Gambar galeri 6">
+                        <div class="gallery-overlay"><h5>aku harap kamu sekarang masih kangen sama aku aliyaa,semoga rasa benci kamu ke aku engga menutupi rasa rindu kamu ke aku aliyaa,juga rasa ego yang kamu punya engga menuntun kamu untuk ninggalin aku aliyaa.</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 12.PNG" alt="Gambar galeri 7">
+                        <div class="gallery-overlay"><h5>ini waktu kita ke mosa aliyaa,pas kita minum butterscoth,mulai dari situ aku udah suka butterscoth karena kamu juga suka dan sebenarnya emang enak sih butterscothnya tapi itu juga karena kamu bilang kalo butterscoth itu enak.</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 8.jpg" alt="Gambar galeri 8">
+                        <div class="gallery-overlay"><h5>ini waktu kita duduk di depaan alfa lhoo,kamu ingat gaa pas kak ela lewat di depan kita? lucu banget kann HAHAHAHHAH,aku kangen kamu aliyaa,aku harap aku bisa pulang ke aceh dalam waktu deket ini,supaya kita bisa jalan-jalan berdua lagi.</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 6.jpg" alt="Gambar galeri 9">
+                        <div class="gallery-overlay"><h5>ini pas kita ke unggul aliyaa,kamu cantik banget aliyaa,aku masih simpen foto kamu di dompet aliyaa,di sebelah foto aku,kamu waktu itu gamau foto bareng aku,aku pikir kamu marah sama aku karena aku ketawa pas liat kamu di foto,rupanya kamu takut gara-gara bapak itu kenal sama ayah kamu😅</h5></div>
+                    </div>
+                </div>
+                 <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 11.jpg" alt="Gambar galeri 9">
+                        <div class="gallery-overlay"><h5>ini dua hari sebelum aku berangkat ke jakarta,aku ingat banget aliyaa,kita duduk di ruang tv di rumah terus kamu bilang kalo aku jahat gara-gara aku ninggalin kamu aliyaa,aku juga sempat bimbang aliyaa,coba aja kita deketnya sebelum aku beli tiket mungkin aku bakalan batalin berangkat ke sini,miss u sm aliyaa💕</h5></div>
+                    </div>
+                </div> <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 9.jpg" alt="Gambar galeri 9">
+                        <div class="gallery-overlay"><h5>ini sorenya aliyaa,kamu ke rumah aku,terus kita bicara-bicara di kamar aku,ngehabisin waktu berdua,itu saat-saat paling bahagia aku aliyaa,itu saat-saat dimana aku merasa kalo kamu syang banget ke aku aliya,aku harap u will come back to me aliyaa,i wish.</h5></div>
+                    </div>
+                </div> <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/gambar 10.jpg" alt="Gambar galeri 9">
+                        <div class="gallery-overlay"><h5>ini hari terakhir aliyaa,aku sebenarnya masih kepingin banget main sama kamu aliyaa,aku masih belum puas aliyaa,tapi aku harus pergi,coba aja fadhil berangkatnya malam,kita bisa lebih lama lagi ngehabisin waktu berdua,tapi aku harus berangkat siangnya😔,tapi aliyaa aku seneng banget aliyaa,kamu ingat gaa,waktu aku lagi lipat sempak di kamar tapi kamu malahan nyamperin aku?rasanya kayak aku di hargain banget aliyaa dan aku langsung peluk kamu aliyaa,bisa gaa kalo kita perbaiki dari awal aliya??kita perbaikin semua,aku harap bisa aliya,aku sayang kamu aliya,bangett,aku harap kamu juga.</h5></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/vc 2.PNG" alt="Gambar galeri 9">
+                        <div class="gallery-overlay"><h5>ini kita udah mulai vc aliyaa,ini kamu di medan,lagi jalan-jalan terus kita vc dehh,ini masih seru banget aliyaa kamu masih sering nyuruh aku buat pulang karena kangen,HAHAAHA lucu yaa kalo di pikir-pikir.</h5></div>
+                    </div>
+                </div><div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/vc 3.JPG" alt="Gambar galeri 9">
+                        <div class="gallery-overlay"><h5>kalo engga salah ini aku masih di sigli,kamu ke banda terus itu kamu lagi nungguin mama balik dari pasar,ini aku di ciduk sama umi tau,umi bilang ladoh ngen cwe,HAHAHAHAAHAH tapi aku bilang ke umi kalo itu si boy.</h5></div>
+                    </div>
+                </div><div class="col-lg-4 col-md-6">
+                    <div class="gallery-item shadow-lg">
+                        <img src="img/vc 4.PNG" alt="Gambar galeri 9">
+                        <div class="gallery-overlay"><h5>ini vc kita yang terakhir kali aliyaa,maksud dari yang terakhir itu adalah kalo ini vc kita yang seru,kita sebelum itu main uno kalo limit main uno udah habis kita main ludo terus kalo kita udah bosan main ludo kita main ular tangga,terus kalo kita udah cape main game kita cerita-cerita,dan itu jadi part yang susah banget untuk aku lupain,mungkin aku memang bukan yang terbaik apalagi kita ldr,tapi aliya kamu pernah bilang kalo kamu gabakal ninggalin aku,bahkan kamu bilang kalo aku yang bakalan ninggalin kamu,ternyata itu salah aliya,aku ga pernah bayangin kita bisa jadi asing gini aliyaa,soalnya kamu bilang kalo kamu gamau asing,tapi mau gimana lagi mungkin cwo yang kamu suka itu lebih baik daripada aku,aku harap kamu bahagia sam dia aliya,ingat aliya kamu itu cantik jadi kamu harus jaga diri kamu baik-baik jangan kasih kesempatan buat orang lain aliya,kecuali kamu udah bener-bener percaya sama dia.</h5></div>
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+
+        <!-- Team Cards Section -->
+        <section class="container my-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">🙂</h2>
+                <p class="text-muted"></p>
+            </div>
+            <div class="row g-4">
+                <!-- Anggota Tim 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card team-card h-100">
+                        <img src="img/dekat 1.jpg" class="card-img-top" alt="Foto Anggota Tim 1">
+                        <div class="card-body">
+                            <h5 class="card-title">pertama kali dekat</h5>
+                            <p class="card-text">kalo kamu perhatiin itu ada kamu di belakangnya aliyaa,kita mau keluar tapi udah keburu maghrib dan kita di ciduk sama orang napis,mungkin ini kita belum banyak kenangannya aliya,kalo kamu ingat kita itu cuman nonton di kamar aku terus kita ngedate untuk pertama kali,kita ke kota beli paket untuk kamu terus kamu bikin video yang cuman aku yang bisa liat dan aku suruh hapus terus kamu menjauh gitu dari aku aliya,padahal bukan karena aku gasuka sama kamu aliya tapi kalo aku ketahuan pacaran aku bakalan di keluarin dari pesantren oiya kamu juga pernah nganterin aku makanan ke pesantren aliya AHAHAHAHAAH seseru itu ya dulu.</p>
+                            <div class="social-links">
+                                <a href="https://www.instagram.com/" target="_blank" title="Instagram">
+                                    <i data-feather="instagram"></i>
+                                </a>
+                                <a href="https://l.instagram.com/?u=https%3A%2F%2Fopen.spotify.com%2Fplaylist%2F1aPkw2LKs0S7AsDyURvoD4%3Fsi%3DCPP-1k3HRNSSQIdCb8NPfw%26pi%3DfkJ2qVSQS5W_q%26fbclid%3DPAZXh0bgNhZW0CMTEAAafJ5Sm4NAPzjFP9-7KBMcCqewol02HtGm48ggoMsl1h_XzIVByEG9klGNDZAA_aem_UgwkAhXSqcBLTDQLl_hGYw&e=AT3Dmh0V2Z3N842NyFmAbu4inwRO-iRnMYxzAjqU7kyqKVCELGiYFDmWOUU73S4_8C0JKOe_Ali9xC_usY4h1K_w0XrAdKJT8PzJFfk" target="_blank" title="Spotify">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.009 13.625a.75.75 0 01-1.06 0c-1.333-.812-3.022-1-4.949-.542a.75.75 0 01-.592-1.408c2.226-.525 4.192-.25 5.775.733a.75.75 0 010 1.06zm.84-2.333a.75.75 0 01-1.06 0c-1.542-.942-3.817-1.175-6.333-.642a.75.75 0 01-.658-1.458c2.85-.592 5.467-.325 7.292.817a.75.75 0 010 1.06zm.208-2.425a.75.75 0 01-1.06 0C14.033 9.95 10.992 9.7 7.95 10.65a.75.75 0 11-.35-1.475c3.35-.95 6.7.25 8.758 1.642a.75.75 0 010 1.06z"/>
+                                    </svg>
+                                </a>
+                                <a href="https://wa.me/6281234567890" target="_blank" title="WhatsApp">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.38 1.25 4.85L2 22l5.25-1.38c1.41.79 3.02 1.25 4.79 1.25h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.5 14.3c-.28-.14-1.65-.81-1.9-.91-.25-.09-.43-.14-.62.14-.19.28-.72.91-.88 1.1-.16.19-.32.22-.59.07-.28-.14-1.17-.43-2.23-1.38-.83-.74-1.38-1.65-1.54-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.48.14-.16.19-.28.28-.46.09-.19.05-.37-.02-.51-.07-.14-.62-1.48-.84-2.02-.23-.54-.46-.47-.62-.47h-.52c-.19 0-.46.07-.7.32-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.61c.13.19 1.77 2.7 4.29 3.78 2.52 1.08 2.52.72 2.97.68.45-.05 1.65-.68 1.88-1.33.23-.65.23-1.2.16-1.33c-.07-.14-.25-.22-.53-.36z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Anggota Tim 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card team-card h-100">
+                        <img src="img/dekat 2.JPG" class="card-img-top" alt="Foto Anggota Tim 2">
+                        <div class="card-body">
+                            <h5 class="card-title">kedua kita dekat</h5>
+                            <p class="card-text">kalo ini kita deketnya itu pertama kali waktu riab fair,HAHHAAHAHHA aku beneran ga nyangka banget bisa ju,pa kamu aliya,padahal sebelumnya aku baru aja cerita sama si boy kalo ada cwe yang aku suka disini sekolahya,terus kamu muncul dehh,terus kita deket sampe kita fotbar untuk pertama kalinya,dan kamu ninggalin aku aliya alasannya kamu mau berubah,kamu mau umroh dan aku gabisa ngapa-ngapain aliya,mau ngelarang gabisa mau pertahanin juga engga mungkin karena kamu udah bilang gitu.</p>
+                            <div class="social-links">
+                                <a href="https://www.instagram.com/" target="_blank" title="Instagram">
+                                    <i data-feather="instagram"></i>
+                                </a>
+                                <a href="https://www.spotify.com/" target="_blank" title="Spotify">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.009 13.625a.75.75 0 01-1.06 0c-1.333-.812-3.022-1-4.949-.542a.75.75 0 01-.592-1.408c2.226-.525 4.192-.25 5.775.733a.75.75 0 010 1.06zm.84-2.333a.75.75 0 01-1.06 0c-1.542-.942-3.817-1.175-6.333-.642a.75.75 0 01-.658-1.458c2.85-.592 5.467-.325 7.292.817a.75.75 0 010 1.06zm.208-2.425a.75.75 0 01-1.06 0C14.033 9.95 10.992 9.7 7.95 10.65a.75.75 0 11-.35-1.475c3.35-.95 6.7.25 8.758 1.642a.75.75 0 010 1.06z"/>
+                                    </svg>
+                                </a>
+                                <a href="https://wa.me/6281234567891" target="_blank" title="WhatsApp">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.38 1.25 4.85L2 22l5.25-1.38c1.41.79 3.02 1.25 4.79 1.25h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.5 14.3c-.28-.14-1.65-.81-1.9-.91-.25-.09-.43-.14-.62.14-.19.28-.72.91-.88 1.1-.16.19-.32.22-.59.07-.28-.14-1.17-.43-2.23-1.38-.83-.74-1.38-1.65-1.54-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.48.14-.16.19-.28.28-.46.09-.19.05-.37-.02-.51-.07-.14-.62-1.48-.84-2.02-.23-.54-.46-.47-.62-.47h-.52c-.19 0-.46.07-.7.32-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.61c.13.19 1.77 2.7 4.29 3.78 2.52 1.08 2.52.72 2.97.68.45-.05 1.65-.68 1.88-1.33.23-.65.23-1.2.16-1.33c-.07-.14-.25-.22-.53-.36z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Anggota Tim 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card team-card h-100">
+                        <img src="img/deket 4.JPG" class="card-img-top" alt="Foto Anggota Tim 3">
+                        <div class="card-body">
+                            <h5 class="card-title">dekat yang ketiga</h5>
+                            <p class="card-text">takdir berkata lain alliya,aku pikir kita gaakan bisa balik lagi dan ternyata bisa,sebenarnya aku udah dari lama kepingin chat kamu aliyaa,tapi aku gengsi,aku terlalu ego kemarin itu aliya,akku tau bukan mudah untuk kamu chat aku duluan dan kalo mama engga suruh mungkin kamu gabakalan chat aku aliya,tapi di balik itu semua aku tau kalo kamu emang mau kita balik seperti semula lagi,tapi aliya setelah semua itu kamu kembali ninggalin aku aliya,kamu ninggalin aku demi milih cwo baru yang mungkin kamu belum kenal dia selama kamu kenal aku aliya,aku berharap kamu bisa kembali lagi ke aku aliya,aku kangen banget sama masa-masa kita sebelum aku berangkat aliya aku tau aku salah apa lagi aku dulu niatnya pergi sejauh mungkin untuk ninggalin kamu aliyaa tapi itu semua sia-sia aliya aku masih terngiang-ngiang sama semua kenangan kita aliya,aku harap kamu bisa kembali aliya.i wish. </p>
+                            <div class="social-links">
+                                <a href="https://www.instagram.com/" target="_blank" title="Instagram">
+                                    <i data-feather="instagram"></i>
+                                </a>
+                                <a href="https://www.spotify.com/" target="_blank" title="Spotify">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.009 13.625a.75.75 0 01-1.06 0c-1.333-.812-3.022-1-4.949-.542a.75.75 0 01-.592-1.408c2.226-.525 4.192-.25 5.775.733a.75.75 0 010 1.06zm.84-2.333a.75.75 0 01-1.06 0c-1.542-.942-3.817-1.175-6.333-.642a.75.75 0 01-.658-1.458c2.85-.592 5.467-.325 7.292.817a.75.75 0 010 1.06zm.208-2.425a.75.75 0 01-1.06 0C14.033 9.95 10.992 9.7 7.95 10.65a.75.75 0 11-.35-1.475c3.35-.95 6.7.25 8.758 1.642a.75.75 0 010 1.06z"/>
+                                    </svg>
+                                </a>
+                                <a href="https://wa.me/6281234567892" target="_blank" title="WhatsApp">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.38 1.25 4.85L2 22l5.25-1.38c1.41.79 3.02 1.25 4.79 1.25h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.5 14.3c-.28-.14-1.65-.81-1.9-.91-.25-.09-.43-.14-.62.14-.19.28-.72.91-.88 1.1-.16.19-.32.22-.59.07-.28-.14-1.17-.43-2.23-1.38-.83-.74-1.38-1.65-1.54-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.48.14-.16.19-.28.28-.46.09-.19.05-.37-.02-.51-.07-.14-.62-1.48-.84-2.02-.23-.54-.46-.47-.62-.47h-.52c-.19 0-.46.07-.7.32-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.61c.13.19 1.77 2.7 4.29 3.78 2.52 1.08 2.52.72 2.97.68.45-.05 1.65-.68 1.88-1.33.23-.65.23-1.2.16-1.33c-.07-.14-.25-.22-.53-.36z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Cards Section -->
+        <section class="container my-5" id="contact">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">our media</h2>
+                <p class="">di spotify ada playlist kita aliya,kalo kamu mau maafin aku dan mau kita balik kayak dulu lagi kamu bisa chat aku di wa aliyaa,dan kalo wa aku ga aktif kamu bisa hubungin aku di ig aliya</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Instagram Card -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="https://www.instagram.com/" target="_blank" class="social-card-link">
+                        <div class="card social-card h-100">
+                            <div class="card-body d-flex flex-column justify-content-center">
+                                <svg class="social-card-icon mx-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                                <h5 class="card-title mt-3">Instagram</h5>
+                                <p class="">ini aliyaa kalo WA aku engga bisa kamu hubungin</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Spotify Card -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="https://open.spotify.com/playlist/1aPkw2LKs0S7AsDyURvoD4" target="_blank" class="social-card-link">
+                        <div class="card social-card h-100">
+                            <div class="card-body d-flex flex-column justify-content-center">
+                                <svg class="social-card-icon mx-auto" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.009 13.625a.75.75 0 01-1.06 0c-1.333-.812-3.022-1-4.949-.542a.75.75 0 01-.592-1.408c2.226-.525 4.192-.25 5.775.733a.75.75 0 010 1.06zm.84-2.333a.75.75 0 01-1.06 0c-1.542-.942-3.817-1.175-6.333-.642a.75.75 0 01-.658-1.458c2.85-.592 5.467-.325 7.292.817a.75.75 0 010 1.06zm.208-2.425a.75.75 0 01-1.06 0C14.033 9.95 10.992 9.7 7.95 10.65a.75.75 0 11-.35-1.475c3.35-.95 6.7.25 8.758 1.642a.75.75 0 010 1.06z"/>
+                                </svg>
+                                <h5 class="card-title mt-3">Spotify</h5>
+                                <p class="">kalo bisa playlist kita engga kamu hapus aliya,aku tau kamu mungkin udah benci sama aku tapi aku mohon aliya kabulin permintaan aku aliya kalo ga  </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <!-- WhatsApp Card -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="https://wa.me/6282214974850" target="_blank" class="social-card-link">
+                        <div class="card social-card h-100">
+                            <div class="card-body d-flex flex-column justify-content-center">
+                                <svg class="social-card-icon mx-auto" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.38 1.25 4.85L2 22l5.25-1.38c1.41.79 3.02 1.25 4.79 1.25h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.5 14.3c-.28-.14-1.65-.81-1.9-.91-.25-.09-.43-.14-.62.14-.19.28-.72.91-.88 1.1-.16.19-.32.22-.59.07-.28-.14-1.17-.43-2.23-1.38-.83-.74-1.38-1.65-1.54-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.48.14-.16.19-.28.28-.46.09-.19.05-.37-.02-.51-.07-.14-.62-1.48-.84-2.02-.23-.54-.46-.47-.62-.47h-.52c-.19 0-.46.07-.7.32-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.61c.13.19 1.77 2.7 4.29 3.78 2.52 1.08 2.52.72 2.97.68.45-.05 1.65-.68 1.88-1.33.23-.65.23-1.2.16-1.33c-.07-.14-.25-.22-.53-.36z"/>
+                                </svg>
+                                <h5 class="card-title mt-3">WhatsApp</h5>
+                                <p class="">ini aliya wa aku,kalo kamu mau kita balik kayak dulu lagi kamu langsung chat aku yaa aliyaa.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-4 mt-5 text-center">
+            <div class="container">
+                <p class="">&copy; ini mungkin usaha aku yang terakhir aliyaa,aku gatau kalo kamu engga maafin aku dan engga mau balik lagi sama aku mungkin aku akan ngelupain kamu sedikit demi sedikit aliya,aku akan berusaha walaupun itu berat bagi aku aliya,tapi akku berharap akmu mau balikan sam aku aliya I Love You Aliyaa <i data-feather="heart" class="text-danger"></i>.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <script>
+        // Inisialisasi Feather Icons
+        feather.replace();
+
+        // Logika untuk Modal
+        document.addEventListener('DOMContentLoaded', function () {
+            const entryModal = new bootstrap.Modal(document.getElementById('entryModal'));
+            const mainContent = document.getElementById('mainContent');
+            const yesButton = document.getElementById('yesButton');
+            const noButton = document.getElementById('noButton');
+            const modalDialog = document.querySelector('#entryModal .modal-dialog');
+
+            // Tampilkan modal saat halaman dimuat
+            entryModal.show();
+
+            // Event listener untuk tombol "Ya"
+            yesButton.addEventListener('click', function () {
+                entryModal.hide();
+                // Tampilkan konten utama dengan efek fade-in
+                mainContent.style.display = 'block';
+                mainContent.style.opacity = 0;
+                let opacity = 0;
+                const fadeInInterval = setInterval(function() {
+                    if (opacity < 1) {
+                        opacity += 0.1;
+                        mainContent.style.opacity = opacity;
+                    } else {
+                        clearInterval(fadeInInterval);
+                    }
+                }, 50);
+            });
+
+            // Event listener untuk tombol "Tidak"
+            noButton.addEventListener('click', function () {
+                // Tambahkan kelas animasi 'shake'
+                modalDialog.classList.add('shake');
+                // Hapus kelas setelah animasi selesai agar bisa di-trigger lagi
+                setTimeout(() => {
+                    modalDialog.classList.remove('shake');
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
